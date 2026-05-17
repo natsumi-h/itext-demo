@@ -1,0 +1,19 @@
+# Maven
+target/
+
+# 生成された PDF
+outputs/
+
+# iText ライセンスキー（機密情報）
+src/main/resources/itextkey.json
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Claude Code
+.claude/
+
+# macOS
+.DS_Store

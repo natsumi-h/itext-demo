@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.example</groupId>
+  <artifactId>itext-demo</artifactId>
+  <version>1.0-SNAPSHOT</version>
+
+  <name>itext-demo</name>
+  <!-- FIXME change it to the project's website -->
+  <url>http://www.example.com</url>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.source>11</maven.compiler.source>
+    <maven.compiler.target>11</maven.compiler.target>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.11</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- iText Core -->
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>itext-core</artifactId>
+      <version>9.1.0</version>
+      <type>pom</type>
+    </dependency>
+
+    <!-- ライセンスキー読み込み用 -->
+    <dependency>
+      <groupId>com.itextpdf.licensing</groupId>
+      <artifactId>licensing-base</artifactId>
+      <version>4.2.1</version>
+    </dependency>
+
+    <!-- pdfHTML: HTML/CSS → PDF 変換 -->
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>html2pdf</artifactId>
+      <version>6.1.0</version>
+    </dependency>
+
+    <!-- pdfCalligraph: アラビア語・ヘブライ語等の高度な組版 -->
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>typography</artifactId>
+      <version>5.0.1</version>
+    </dependency>
+
+    <!-- pdfSweep: 機密情報の完全削除 -->
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>cleanup</artifactId>
+      <version>5.0.1</version>
+    </dependency>
+
+    <!-- pdfOptimizer: PDF の圧縮・最適化 -->
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>pdfoptimizer</artifactId>
+      <version>4.0.1</version>
+    </dependency>
+
+    <!-- pdfOCR: 画像内テキスト認識（別途 Tesseract のインストールが必要） -->
+    <!-- tess4j を 5.11.0 に上書き: lept4j 1.16.1 が leptonica 1.87 と非互換のため -->
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>pdfocr-tesseract4</artifactId>
+      <version>4.0.1</version>
+      <exclusions>
+        <exclusion>
+          <groupId>net.sourceforge.tess4j</groupId>
+          <artifactId>tess4j</artifactId>
+        </exclusion>
+      </exclusions>
+    </dependency>
+    <dependency>
+      <groupId>net.sourceforge.tess4j</groupId>
+      <artifactId>tess4j</artifactId>
+      <version>5.11.0</version>
+    </dependency>
+
+    <!-- pdfXFA: 動的 XFA フォームの処理 -->
+    <dependency>
+      <groupId>com.itextpdf</groupId>
+      <artifactId>pdfxfa</artifactId>
+      <version>5.0.1</version>
+    </dependency>
+  </dependencies>
+
+  <repositories>
+    <repository>
+      <id>itext-releases</id>
+      <url>https://repo.itextsupport.com/releases</url>
+    </repository>
+  </repositories>
+
+  <build>
+    <pluginManagement><!-- lock down plugins versions to avoid using Maven defaults (may be moved to
+      parent pom) -->
+      <plugins>
+        <!-- clean lifecycle, see
+        https://maven.apache.org/ref/current/maven-core/lifecycles.html#clean_Lifecycle -->
+        <plugin>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.1.0</version>
+        </plugin>
+        <!-- default lifecycle, jar packaging: see
+        https://maven.apache.org/ref/current/maven-core/default-bindings.html#Plugin_bindings_for_jar_packaging -->
+        <plugin>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.0.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.8.0</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>2.22.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-jar-plugin</artifactId>
+          <version>3.0.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-install-plugin</artifactId>
+          <version>2.5.2</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-deploy-plugin</artifactId>
+          <version>2.8.2</version>
+        </plugin>
+        <!-- site lifecycle, see
+        https://maven.apache.org/ref/current/maven-core/lifecycles.html#site_Lifecycle -->
+        <plugin>
+          <artifactId>maven-site-plugin</artifactId>
+          <version>3.7.1</version>
+        </plugin>
+        <plugin>
+          <artifactId>maven-project-info-reports-plugin</artifactId>
+          <version>3.0.0</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
